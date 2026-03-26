@@ -93,3 +93,5 @@ then run,
 # Bottlenecks and preformance 
 The biggest bottlenecks / slowest functions are on start up where it can vary and take up to .5 seconds (this is likely because of all of the tkinter processes initializing)
 Where as most functions take > 0.002 seconds on average per call being less than 10% of runtime 
+# Benchmarking 
+In order to test our functions runtimes we used wrappers from functools with time.perf_counter() these results get put into `log.txt` to view and will be sorted in a future update
