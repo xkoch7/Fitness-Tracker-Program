@@ -90,3 +90,6 @@ then run,
 
  docker run fitnessprogram
 ```
+# Bottlenecks and preformance 
+The biggest bottlenecks / slowest functions are on start up where it can vary and take up to .5 seconds (this is likely because of all of the tkinter processes initializing)
+Where as most functions take > 0.002 seconds on average per call being less than 10% of runtime 

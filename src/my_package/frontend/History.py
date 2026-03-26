@@ -2,7 +2,7 @@ import json
 from Backend.Utils import time_func
 from pathlib import Path
 @time_func
-def cycleEntries(tk,step):
+def cycleEntries(tk,root,step):
     from my_package.vars import index, widgets
     if step == 1:
         index += 3
@@ -51,14 +51,15 @@ def cycleEntries(tk,step):
     
 def openHomeScreen(root, tk):
     from my_package.vars import changeScreen
-    changeScreen(3)
+    changeScreen(3) 
+    
 def setup(root,tk) -> list:
-    cycleEntries(tk,0)
+    cycleEntries(tk,root,0)
     historyLabel=tk.Label(root, text="Workout History", font=("Helvetica", 16),justify="center")
     historyLabel.grid(column=1, row=0)
-    nextBtn = tk.Button(root, text="Next", width=20, height=2, command=lambda: cycleEntries(tk,1),justify="center")
+    nextBtn = tk.Button(root, text="Next", width=20, height=2, command=lambda: cycleEntries(tk,root,1),justify="center")
     nextBtn.grid(column=1, row=2)
-    prevBtn = tk.Button(root, text="Previous", width=20, height=2, command=lambda: cycleEntries(tk,-1),justify="center")
+    prevBtn = tk.Button(root, text="Previous", width=20, height=2, command=lambda: cycleEntries(tk,root,-1),justify="center")
     prevBtn.grid(column=1, row=3)
     backBtn = tk.Button(root, text="Back to Home", width=20, height=2, command=lambda: openHomeScreen(root, tk),justify="center")
     backBtn.grid(column=1, row=4)

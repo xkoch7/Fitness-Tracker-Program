@@ -1,6 +1,6 @@
 import threading
 import time
-from my_package.Backend.Utils import  addWorkout
+from my_package.Backend.Utils import  addWorkout, time_func
 
 
 
@@ -8,12 +8,15 @@ def backToHome():
     from my_package.vars import changeScreen
     changeScreen(3)
     
+@time_func
 def updateWorkoutList(root, tk, muscleGroupValue):
     workoutStats=[]
     workout=tk.StringVar(value='Select Workout')
     reps= tk.IntVar(value=0)
     sets= tk.IntVar(value=0)
     weight= tk.IntVar(value=0)
+    otherWorkout=tk.StringVar(value='0')
+
     while True:
         
         addWorkoutBtn = tk.Button(root, text="Add Workout", width=20, height=2,command=lambda: addWorkout(root,tk,workoutStats))
@@ -21,6 +24,8 @@ def updateWorkoutList(root, tk, muscleGroupValue):
         repsEntry=tk.Entry(root, textvariable = reps, font=("calibre", 10,"normal"))
         setsEntry=tk.Entry(root, textvariable = sets, font=("calibre", 10,"normal"))
         weightEntry=tk.Entry(root, textvariable = weight, font=("calibre", 10,"normal"))
+        otherEntry=tk.Entry(root, textvariable = otherWorkout, font=("calibre", 10,"normal"))
+        otherLabel=tk.Label(root, text="Please enter workout name:", font=("calibre", 10,"normal"))
 
         while muscleGroupValue.get() != "Select Group":
             
@@ -31,9 +36,6 @@ def updateWorkoutList(root, tk, muscleGroupValue):
                 'Arms': ['Bicep Curls', 'Tricep Dips', 'Hammer Curls']
             }
             if muscleGroupValue.get() == "Other":
-                otherLabel=tk.Label(root, text="Please enter workout name:", font=("calibre", 10,"normal"))
-                otherWorkout=tk.StringVar(value='0')
-                otherEntry=tk.Entry(root, textvariable = otherWorkout, font=("calibre", 10,"normal"))
                 otherEntry.grid(column=1, row=2,padx=100, pady=10)
                 otherLabel.grid(column=0, row=2, padx=100, pady=10)
                 workoutStats=[muscleGroupValue.get(), otherWorkout.get(), reps.get(), sets.get(), weight.get()]
@@ -59,7 +61,7 @@ def updateWorkoutList(root, tk, muscleGroupValue):
         repsEntry.grid_forget()
         setsEntry.grid_forget()
         weightEntry.grid_forget()
-
+@time_func
 def setup(root,tk) -> list:
     root.grid_columnconfigure(0, weight=1)
     root.grid_columnconfigure(2, weight=1)

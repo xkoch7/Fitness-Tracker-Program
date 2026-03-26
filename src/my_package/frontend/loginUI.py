@@ -36,6 +36,7 @@ def createAccScreen():
 
 #setup function to display all buttons and labels and make program functional
 # returns list of widgets that get deleted on screen change
+@time_func
 def setup(root,tk) -> list:
     root.grid_columnconfigure(0, weight=1)
     emailVar = tk.StringVar()

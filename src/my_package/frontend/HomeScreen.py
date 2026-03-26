@@ -22,7 +22,7 @@ def openSettingsScreen(root,tk):
     root.after(2000, lambda: underConst.grid_forget())  
     
 def logUserOut():
-    import src.my_package.vars as vars
+    import my_package.vars as vars
     vars.email =''
     vars.changeScreen(0) 
     

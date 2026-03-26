@@ -65,8 +65,8 @@ def test_workout_tracking():
     with open(path, 'r') as f:
         data = json.load(f)
         assert len(data['workoutData'][vars.email]) == 3
-        # del data['workoutData'][vars.email]
-        # del data['emails'][vars.email]
+        del data['workoutData'][vars.email]
+        del data['emails'][vars.email]
     with open(path, 'w') as f:
         json.dump(data, f, indent=4)
         

@@ -23,7 +23,8 @@ def handleAcc(emailVar, passVar1, passVar2, root, tk):
 def backToLogin():
     from my_package.vars import changeScreen
     changeScreen(1)  # Move to login screen
-
+    
+@time_func
 def setup(root,tk) -> list:
     root.grid_columnconfigure(0,weight = 1)
     root.grid_columnconfigure(3, weight= 1,pad=100)

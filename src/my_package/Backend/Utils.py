@@ -12,7 +12,9 @@ def time_func(func):
         result = func(*args, **kwargs)
         end_time = time.perf_counter()
         total_time = end_time - start_time
-        print(f'Function {func.__name__}({args} {kwargs}) Took {total_time:.4f} seconds')
+        with open("log.txt", 'a') as log:
+            log.write(f'Function {func.__name__}() Took {total_time:.4f} seconds \n')
+        print(f'Function {func.__name__}() Took {total_time:.4f} seconds')
         return result
     return time_wrapper
 

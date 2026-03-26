@@ -1,4 +1,5 @@
-
+from Backend.Utils import time_func
+@time_func
 def calculateBMI(height, weight, root,tk):
     if height <= 0 or weight <= 0:
         inputWarning=tk.Label(root, text="Height/Weight must be greater than zero.", font=("Helvetica", 10), fg="red")
@@ -14,7 +15,7 @@ def calculateBMI(height, weight, root,tk):
 def openHomeScreen():
     from my_package.vars import changeScreen
     changeScreen(3)
-    
+@time_func
 def setup(root, tk):
     root.grid_columnconfigure(0, weight=1)
     root.grid_columnconfigure(2, weight=1)
