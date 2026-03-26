@@ -5,7 +5,7 @@ import tkinter as tk
 if "DISPLAY" in os.environ or os.name == 'nt':
     root = tk.Tk()
 else:
-    root = None # Or a Mock object
+    root = MagicMock()
 root.title("T&X Fitness")
 # Set the window size to 500 pixels wide by 850 high
 root.geometry("500x850")
