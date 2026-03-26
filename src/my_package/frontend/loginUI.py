@@ -4,10 +4,11 @@ import sys
 import os
 if __name__ == "__main__":
     sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-from Backend.GetInfo import  getInfo
+from my_package.Backend.Utils import  getInfo, time_func
 
 #function to check if inputed email matches the saved list along with the cooresponding password
 #if not correct asks user to try again or create account
+@time_func
 def handleLogin(email_var, pass_var, root, tk):
     email = email_var.get()
     password = pass_var.get()

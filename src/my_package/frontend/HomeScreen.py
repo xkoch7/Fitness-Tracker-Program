@@ -1,3 +1,5 @@
+from Backend.Utils import getRecentWeight, time_func
+import sys
 #function to acces the tracking screen in order to effectively track workouts (currently working on)
 def openTrackingScreen():
     from my_package.vars import changeScreen
@@ -25,23 +27,28 @@ def logUserOut():
     vars.changeScreen(0) 
     
 #function to set up all buttons and labels actually adding something to the visuals and functionality
-# returns list of widgets that get deleted on screen change
+# returns list of widgets that get deleted on screen change 
+@time_func
 def setup(root,tk) -> list:
     root.grid_columnconfigure(0, weight=1)
     root.grid_columnconfigure(2, weight=1)
-    welcomeLabel=tk.Label(root, text="Welcome to T&X Fitness", font=("Helvetica", 16))
+    welcomeLabel=tk.Label(root, text="Welcome to T&X Fitness!", font=("Helvetica", 16))
     welcomeLabel.grid(column=1, row=0, pady=20, padx=100)
+    reportLabel= tk.Label(root, text=getRecentWeight,font=("Helvetica", 16))
+    reportLabel.grid(column=1, row=1, pady=20,padx=100)
     trackBtn = tk.Button(root, text="Track Workout", width=20, height=2,command=lambda: openTrackingScreen())
     trackBtn.grid(column=1, row=2, pady=10, padx=100)
     historyBtn = tk.Button(root, text="View History", width=20, height=2, command=lambda: openHistoryScreen(root,tk))
     historyBtn.grid(column=1, row=3, pady=10, padx=100)
+    closeBtn = tk.Button(root, text="Exit", width=20, height=2, command=lambda: sys.exit())
+    closeBtn.grid(column=1, row=7, pady=10, padx=100)
     settingsBtn = tk.Button(root, text="Settings", width=20, height=2, command=lambda: openSettingsScreen(root,tk))
     settingsBtn.grid(column=1, row=4, pady=10, padx=100)
     logOutBtn = tk.Button(root, text="Log Out", width=20, height=2, command = lambda:logUserOut())
     logOutBtn.grid(column=1, row=6, pady=10, padx=100)
     BMIBtn = tk.Button(root, text="Calculate BMI", width=20, height=2, command=lambda: openBMIScreen(root, tk))
     BMIBtn.grid(column=1, row=5, pady=10,padx=100)
-    return [welcomeLabel, trackBtn, historyBtn, settingsBtn, logOutBtn]
+    return [welcomeLabel, trackBtn, historyBtn, settingsBtn, logOutBtn, reportLabel]
     
 
 if __name__ == "__main__":

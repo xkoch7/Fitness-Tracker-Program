@@ -2,8 +2,9 @@ import sys
 import os
 if __name__ == "__main__":
     sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-from Backend.GetInfo import createAcc
+from Backend.Utils import createAcc,time_func
 #function that hadnles the creation of an account so a user can sign up for program
+@time_func
 def handleAcc(emailVar, passVar1, passVar2, root, tk):
     if passVar1.get() != passVar2.get():
         notMatching = tk.Label(root, text="Passwords do not match please try again", font=("Helvetica", 10, "normal"))

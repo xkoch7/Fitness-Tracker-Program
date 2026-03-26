@@ -12,7 +12,7 @@ root.geometry("500x850")
 widgets=[]
 email="a"
 index=0
-screen=3
+screen=1
 current_screen=1
 
 def changeScreen(newScreen: int) -> None:

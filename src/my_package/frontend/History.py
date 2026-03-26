@@ -1,6 +1,8 @@
 import json
-
-def cycleEntries(step):
+from Backend.Utils import time_func
+from pathlib import Path
+@time_func
+def cycleEntries(tk,step):
     from my_package.vars import index, widgets
     if step == 1:
         index += 3
@@ -8,7 +10,9 @@ def cycleEntries(step):
         index -= 3
     
     from my_package.vars import email
-    with open('Backend\\UserInfo.json', 'r') as f:
+    base_path = Path(__file__).parent.parent
+    file_path = base_path / "Backend" / "UserInfo.json"
+    with open(file_path, 'r') as f:
         data = json.load(f)
         workouts = data['workoutData'].get(email, [])
         if workouts== []:
@@ -49,12 +53,12 @@ def openHomeScreen(root, tk):
     from my_package.vars import changeScreen
     changeScreen(3)
 def setup(root,tk) -> list:
-    cycleEntries(0)
+    cycleEntries(tk,0)
     historyLabel=tk.Label(root, text="Workout History", font=("Helvetica", 16),justify="center")
     historyLabel.grid(column=1, row=0)
-    nextBtn = tk.Button(root, text="Next", width=20, height=2, command=lambda: cycleEntries(1),justify="center")
+    nextBtn = tk.Button(root, text="Next", width=20, height=2, command=lambda: cycleEntries(tk,1),justify="center")
     nextBtn.grid(column=1, row=2)
-    prevBtn = tk.Button(root, text="Previous", width=20, height=2, command=lambda: cycleEntries(-1),justify="center")
+    prevBtn = tk.Button(root, text="Previous", width=20, height=2, command=lambda: cycleEntries(tk,-1),justify="center")
     prevBtn.grid(column=1, row=3)
     backBtn = tk.Button(root, text="Back to Home", width=20, height=2, command=lambda: openHomeScreen(root, tk),justify="center")
     backBtn.grid(column=1, row=4)

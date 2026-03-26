@@ -1,31 +1,9 @@
-from posixpath import dirname
 import threading
 import time
-import json
+from my_package.Backend.Utils import  addWorkout
 
-def verifyWorkout(workout):
-    if workout[1] == 'Select Workout' and workout[2] <= 0 and workout[3] <= 0 and workout[4] <= 0:
-        return False
-    return True
 
-def addWorkout(root, tk,workout):
-    from my_package.vars import email
-    from pathlib import Path
-    base_path = Path(__file__).parent.parent
-    path = base_path / "Backend" / "UserInfo.json"
-    # verify inputs
-    if not verifyWorkout(workout):
-        fillOutText=tk.Label(root, text="Please fill out all workout fields with positive, non-zero values.", font=("Helvetica", 10),fg="red")
-        fillOutText.grid(row=7, column=1)
-        root.after(2000, lambda: fillOutText.grid_forget())
-        return False
-    with open(path, 'r') as f:
-        data = json.load(f)
-        data['workoutData'][email].append(workout)
-    
-    with open(path, 'w') as f:
-        json.dump(data, f, indent=4)
-        
+
 def backToHome():
     from my_package.vars import changeScreen
     changeScreen(3)
@@ -90,7 +68,7 @@ def setup(root,tk) -> list:
     updateWorkouts=threading.Thread(target=updateWorkoutList, args=(root, tk, muscleGroup)) 
     updateWorkouts.start()
     
-    welcomeLabel=tk.Label(root, text="Welcome to T&X Fitness", font=("Helvetica", 16))
+    welcomeLabel=tk.Label(root, text="T&X Fitness Workout Tracker", font=("Helvetica", 16))
     welcomeLabel.grid(column=1, row=0, pady=20, padx=100)
     opMenu=tk.OptionMenu(root,muscleGroup,  'Chest', 'Back', 'Legs', 'Arms', 'Cardio', 'Core/Abs', "Shoulders", "Other")
     opMenu.grid(column=1, row=1, pady=10)
