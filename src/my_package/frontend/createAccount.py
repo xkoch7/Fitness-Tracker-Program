@@ -45,6 +45,8 @@ def setup(root,tk) -> list:
 
     createAccBtn = tk.Button(root, text = "Create Account", command = lambda: handleAcc(emailVar, passVar1, passVar2, root, tk))
 
+    root.bind("<Return>", lambda event: createAccBtn.invoke())
+
     backBtn = tk.Button(root, text="Back to Login", command=lambda: backToLogin())
     infoLable.grid(row=0, column = 1, columnspan=2, pady=20)
     emailLabel.grid(row=1, column = 1)

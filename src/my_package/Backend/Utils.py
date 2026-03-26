@@ -104,5 +104,5 @@ def getRecentWeight() -> str:
         if lastWeek < date:
             weight = int(workout[2]) * int(workout[3]) * int(workout[4])
             totalWeight+=weight
-    return f"You managed to move {totalWeight} in the past 7 days! You're a beast!"
+    return f"You managed to move {totalWeight} lb's in the past 7 days! You're a beast!"
 

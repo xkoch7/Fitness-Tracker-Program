@@ -51,6 +51,8 @@ def setup(root,tk) -> list:
 
     loginBtn = tk.Button(root, text = "Login King", command = lambda: handleLogin(emailVar, passVar, root, tk))
 
+    root.bind("<Return>", lambda event: loginBtn.invoke())
+
     createAccBtn = tk.Button(root, text = "Create Account", command = lambda: createAccScreen())
 
     imagePath = "src\\my_package\\frontend\\Images\\GymLogo.png" 

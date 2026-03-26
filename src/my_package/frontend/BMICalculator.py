@@ -35,6 +35,7 @@ def setup(root, tk):
         text="Calculate BMI", 
         command=lambda: calculateBMI(height_var.get(), weight_var.get(), root,tk)
     )
+    root.bind("<Return>", lambda event: calculate_btn.invoke())
     backBtn = tk.Button(root, text="Back to Home", command=lambda: openHomeScreen(),justify="center")
     backBtn.grid(column=1, row=9)
     calculate_btn.grid(column=1, row=7)

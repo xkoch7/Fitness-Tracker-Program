@@ -17,6 +17,7 @@ def updateWorkoutList(root, tk, muscleGroupValue):
     while True:
         
         addWorkoutBtn = tk.Button(root, text="Add Workout", width=20, height=2,command=lambda: addWorkout(root,tk,workoutStats))
+        root.bind("<Return>", lambda event: addWorkoutBtn.invoke())
         subOpMenu=tk.OptionMenu(root,workout, 'Select Workout',[])
         repsEntry=tk.Entry(root, textvariable = reps, font=("calibre", 10,"normal"))
         setsEntry=tk.Entry(root, textvariable = sets, font=("calibre", 10,"normal"))
