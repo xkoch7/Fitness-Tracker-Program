@@ -1,6 +1,5 @@
 import sys
 import os
-import profile
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(PROJECT_ROOT)
 import my_package.vars as vars
@@ -24,7 +23,6 @@ def load_screen():
         vars.root.grid_columnconfigure(2, weight=0)
         vars.widgets = screens[vars.screen].setup(vars.root, vars.tk)
         # Schedule next screen check
-        
         
         vars.root.after(100, check_screen)
 

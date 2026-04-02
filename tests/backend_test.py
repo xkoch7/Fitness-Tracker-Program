@@ -70,4 +70,3 @@ def test_workout_tracking():
     with open(path, 'w') as f:
         json.dump(data, f, indent=4)
         
-   

@@ -1,6 +1,8 @@
 import os
 import tkinter as tk
-
+from pathlib import Path
+import json
+import sys
 # Only create root if we aren't in a headless environment
 if "DISPLAY" in os.environ or os.name == 'nt':
     root = tk.Tk()
@@ -14,6 +16,16 @@ email="a"
 index=0
 screen=1
 current_screen=1
+base_path = Path(__file__).parent
+file_path = base_path / "Backend" / "UserInfo.json"
+session_temp:dict
+with open(file_path, 'r') as f:
+    session_temp = json.load(f)
+def storeInfo():
+    print(session_temp)
+    with open(file_path, 'w') as f:
+        json.dump(session_temp,f, indent=2)
+    sys.exit(0)
 
 def changeScreen(newScreen: int) -> None:
     global screen

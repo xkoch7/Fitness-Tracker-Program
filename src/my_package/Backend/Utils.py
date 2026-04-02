@@ -1,9 +1,8 @@
-
-import json
 from pathlib import Path
-from datetime import datetime
+import datetime
 from functools import wraps
 import time
+import my_package.vars as vars
 
 def time_func(func):
     @wraps(func)
@@ -12,9 +11,13 @@ def time_func(func):
         result = func(*args, **kwargs)
         end_time = time.perf_counter()
         total_time = end_time - start_time
+        screens = [ 'loginUI', 'createAccount', 'HomeScreen',"TrackWorkout", 'HistoryScreen', 'BMIScreen' ]
+        specification=''
+        if func.__name__ == "setup":
+            specification= screens[vars.current_screen]
         with open("log.txt", 'a') as log:
-            log.write(f'Function {func.__name__}() Took {total_time:.4f} seconds \n')
-        print(f'Function {func.__name__}() Took {total_time:.4f} seconds')
+            log.write(f'Function {func.__name__}({specification}) Took {total_time:.4f} seconds \n')
+        print(f'Function {func.__name__}({specification}) Took {total_time:.4f} seconds')
         return result
     return time_wrapper
 
@@ -23,31 +26,28 @@ file_path = base_path / "Backend" / "UserInfo.json"
 def getInfo(emailVar, passVar) -> bool:
     #opening data file in order to check if email and password entered are saved
     #used in login_UI.py when user is logging in
-    with open(file_path,"r", encoding="utf-8") as f:
-        emails= json.load(f)['emails']
-        if emailVar not in emails.keys():
+    
+    if emailVar not in vars.session_temp['emails'].keys():
+        return False
+    else:
+        if vars.session_temp['emails'][emailVar]!=passVar:
+            #return error wrong password
             return False
-        else:
-            if emails[emailVar]!=passVar:
-                #return error wrong password
-                return False
-            
-            return True
+        
+        return True
         
             
     
 #function to allow user to create account and writes information to json file
-
+@time_func
 def createAcc(emailVar, passVar):
     if not emailVar or not passVar:
          return False
-    with open(file_path,"r" ) as f:
-        emails= json.load(f)
-        emails['emails'][emailVar] = passVar
-        emails['workoutData'][emailVar] = []
     
-    with open(file_path,"w", encoding="utf-8") as f:
-        json.dump(emails, f, indent=4)
+    vars.session_temp['emails'][emailVar] = passVar
+    vars.session_temp['workoutData'][emailVar] = []
+    print('done')
+   
     return True
 
 if __name__ == "__main__":
@@ -61,8 +61,6 @@ if __name__ == "__main__":
 def addWorkout(root, tk,workout : list):
     from my_package.vars import email
     from pathlib import Path
-    base_path = Path(__file__).parent.parent
-    path = base_path / "Backend" / "UserInfo.json"
     # verify inputs
     def verifyWorkout(workout):
         if workout[1] == 'Select Workout' and workout[2] <= 0 and workout[3] <= 0 and workout[4] <= 0:
@@ -74,37 +72,31 @@ def addWorkout(root, tk,workout : list):
         fillOutText.grid(row=7, column=1)
         root.after(2000, lambda: fillOutText.grid_forget())
         return False
-    workout.append("(" + str(datetime.date(datetime.now())) + ")")
-    workout.append(datetime.date(datetime.now()))
-    with open(path, 'r') as f:
-        data = json.load(f)
-        data['workoutData'][email].append(workout)
+    workout.append("(" + str(datetime.datetime.date(datetime.datetime.now())) + ")")
+    workout.append(datetime.datetime.date(datetime.datetime.now()))
     
-    with open(path, 'w') as f:
-        json.dump(data, f, indent=4)
+    vars.session_temp['workoutData'][email].append(workout)
+    
+  
 
 
 @time_func
 def getRecentWeight() -> str:
     from my_package.vars import email
-    from pathlib import Path
-    base_path = Path(__file__).parent.parent
-    path = base_path / "Backend" / "UserInfo.json"
+   
+    today = datetime.datetime.date(datetime.datetime.now())
     
-    today = datetime.date(datetime.now())
-    day= str(today)
-    day= int(day[day.find('-',5)+1:])-7
-    lastWeek = today.replace(day=day)
+    lastWeek = today - datetime.timedelta(days=7)
     totalWeight=0
     
-    with open(path, 'r') as f:
-        data = json.load(f)
-        workouts=data['workoutData'][email]
+    workouts=vars.session_temp['workoutData'][email]
         
     for workout in workouts:
         date = workout[-1]
         if lastWeek < date:
             weight = int(workout[2]) * int(workout[3]) * int(workout[4])
             totalWeight+=weight
-    return f"You managed to move {totalWeight} in the past 7 days! You're a beast!"
+    if totalWeight ==0:
+        return f"You gotta move some weight  you're at 0 kgs in the past 7 days  (or write down the weight youre already moving)"
+    return f"You managed to move {totalWeight} kgs  in the past 7 days! You're a beast!"
 

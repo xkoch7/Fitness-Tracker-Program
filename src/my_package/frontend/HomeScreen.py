@@ -1,5 +1,6 @@
 from Backend.Utils import getRecentWeight, time_func
 import sys
+import my_package.vars as vars
 #function to acces the tracking screen in order to effectively track workouts (currently working on)
 def openTrackingScreen():
     from my_package.vars import changeScreen
@@ -25,22 +26,23 @@ def logUserOut():
     import my_package.vars as vars
     vars.email =''
     vars.changeScreen(0) 
-    
+
 #function to set up all buttons and labels actually adding something to the visuals and functionality
 # returns list of widgets that get deleted on screen change 
 @time_func
 def setup(root,tk) -> list:
     root.grid_columnconfigure(0, weight=1)
     root.grid_columnconfigure(2, weight=1)
+    recentweight= getRecentWeight()
     welcomeLabel=tk.Label(root, text="Welcome to T&X Fitness!", font=("Helvetica", 16))
     welcomeLabel.grid(column=1, row=0, pady=20, padx=100)
-    reportLabel= tk.Label(root, text=getRecentWeight,font=("Helvetica", 16))
-    reportLabel.grid(column=1, row=1, pady=20,padx=100)
+    reportLabel= tk.Label(root, text=recentweight,font=("Helvetica", 15),wraplength=450)
+    reportLabel.grid(column=1, row=8, pady=20,padx=50)
     trackBtn = tk.Button(root, text="Track Workout", width=20, height=2,command=lambda: openTrackingScreen())
     trackBtn.grid(column=1, row=2, pady=10, padx=100)
     historyBtn = tk.Button(root, text="View History", width=20, height=2, command=lambda: openHistoryScreen(root,tk))
     historyBtn.grid(column=1, row=3, pady=10, padx=100)
-    closeBtn = tk.Button(root, text="Exit", width=20, height=2, command=lambda: sys.exit())
+    closeBtn = tk.Button(root, text="Exit", width=20, height=2, command=lambda: vars.storeInfo())
     closeBtn.grid(column=1, row=7, pady=10, padx=100)
     settingsBtn = tk.Button(root, text="Settings", width=20, height=2, command=lambda: openSettingsScreen(root,tk))
     settingsBtn.grid(column=1, row=4, pady=10, padx=100)

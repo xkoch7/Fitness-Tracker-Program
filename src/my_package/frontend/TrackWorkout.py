@@ -2,8 +2,6 @@ import threading
 import time
 from my_package.Backend.Utils import  addWorkout, time_func
 
-
-
 def backToHome():
     from my_package.vars import changeScreen
     changeScreen(3)

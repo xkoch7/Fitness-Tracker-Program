@@ -71,7 +71,7 @@ def setup(root,tk) -> list:
     passEntry.grid(row=3, column = 2)
     loginBtn.grid(row=4, column = 2)
     createAccBtn.grid(row=5, column = 2)
-    return [emailLabel, emailEntry, passLabel, passEntry, loginBtn, imageLabel, createAccBtn]
+    return [emailLabel, emailEntry, passLabel, passEntry, loginBtn, imageLabel, createAccBtn, infoLabel]
 
 if __name__ == "__main__":
     import tkinter as tk
