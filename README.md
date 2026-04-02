@@ -95,3 +95,9 @@ The biggest bottlenecks / slowest functions are on start up where it can vary an
 Where as most functions take > 0.002 seconds on average per call being less than 10% of runtime 
 # Benchmarking 
 In order to test our functions runtimes we used wrappers from functools with time.perf_counter() these results get put into `log.txt` to view and will be sorted in a future update
+
+# Optimization and Integration
+After reviewing our biggest bottleneck / slowest function we came up with a plan to optimize speed and imrpove our benchmark. In order to do this we took a look at how each function serparatley opens a json file to make changes. In order to make the code faster we decided to make a tempory dictinary of all the info in the json files. Then have the functions change that tempory dictionary so we are not always reopening a json file reducing the amount of calls yo the json file and making the code faster.
+
+## New Benchmark
+After appyling this new optimization out benchmark signifgantly decreased our average start up time from a average of 0.5 seconds to an average of 0.2 seconds a run.
