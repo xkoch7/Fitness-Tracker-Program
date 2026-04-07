@@ -1,3 +1,26 @@
 Function setup(createAccount) Took 0.3025 seconds 
 Function setup(createAccount) Took 0.1236 seconds 
-Function setup(createAccount) Took 0.1845 seconds 
+Function setup(createAccount) Took 0.1845 seconds Function setup(createAccount) Took 0.2078 seconds 
+Function handleLogin() Took 0.0001 seconds 
+Function getRecentWeight() Took 0.0001 seconds 
+Function setup(TrackWorkout) Took 0.0073 seconds 
+Function setup(HistoryScreen) Took 0.0093 seconds 
+Function getRecentWeight() Took 0.0001 seconds 
+Function setup(TrackWorkout) Took 0.0049 seconds 
+Function setup(createAccount) Took 0.4052 seconds 
+Function handleLogin() Took 0.0001 seconds 
+Function getRecentWeight() Took 0.0000 seconds 
+Function setup(TrackWorkout) Took 0.0077 seconds 
+Function setup(createAccount) Took 0.2110 seconds 
+Function handleLogin() Took 0.0001 seconds 
+Function getRecentWeight() Took 0.0000 seconds 
+Function setup(TrackWorkout) Took 0.0067 seconds 
+Function setup(createAccount) Took 0.0514 seconds 
+Function setup(createAccount) Took 0.0992 seconds 
+Function handleLogin() Took 0.0001 seconds 
+Function getRecentWeight() Took 0.0000 seconds 
+Function setup(TrackWorkout) Took 0.0076 seconds 
+Function setup(createAccount) Took 0.0461 seconds 
+Function handleLogin() Took 0.0001 seconds 
+Function getRecentWeight() Took 0.0000 seconds 
+Function setup(TrackWorkout) Took 0.0042 seconds 

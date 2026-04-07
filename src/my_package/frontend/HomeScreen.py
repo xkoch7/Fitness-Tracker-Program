@@ -25,7 +25,7 @@ def openSettingsScreen(root,tk):
 def logUserOut():
     import my_package.vars as vars
     vars.email =''
-    vars.changeScreen(0) 
+    vars.changeScreen(1) 
 
 #function to set up all buttons and labels actually adding something to the visuals and functionality
 # returns list of widgets that get deleted on screen change 
@@ -50,7 +50,7 @@ def setup(root,tk) -> list:
     logOutBtn.grid(column=1, row=6, pady=10, padx=100)
     BMIBtn = tk.Button(root, text="Calculate BMI", width=20, height=2, command=lambda: openBMIScreen(root, tk))
     BMIBtn.grid(column=1, row=5, pady=10,padx=100)
-    return [welcomeLabel, trackBtn, historyBtn, settingsBtn, logOutBtn, reportLabel]
+    return [welcomeLabel, trackBtn, historyBtn, settingsBtn, logOutBtn, reportLabel,BMIBtn,closeBtn]
     
 
 if __name__ == "__main__":
