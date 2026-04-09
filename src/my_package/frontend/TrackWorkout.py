@@ -55,7 +55,9 @@ def updateWorkoutList(root, tk, muscleGroupValue):
             time.sleep(.25) 
             
         subOpMenu.grid_forget()
+        subOpMenu.destroy()
         addWorkoutBtn.grid_forget()
+        addWorkoutBtn.destroy()
         repsEntry.grid_forget()
         setsEntry.grid_forget()
         weightEntry.grid_forget()
