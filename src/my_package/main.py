@@ -21,7 +21,7 @@ def load_screen():
         # Load new screen
         vars.root.grid_columnconfigure(0, weight=0)
         vars.root.grid_columnconfigure(2, weight=0)
-        vars.widgets = screens[vars.screen].setup(vars.root, vars.tk)
+        vars.widgets= vars.widgets + screens[vars.screen].setup(vars.root, vars.tk)
         # Schedule next screen check
         
         vars.root.after(100, check_screen)

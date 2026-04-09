@@ -11,7 +11,7 @@ def time_func(func):
         result = func(*args, **kwargs)
         end_time = time.perf_counter()
         total_time = end_time - start_time
-        screens = [ 'loginUI', 'createAccount', 'HomeScreen',"TrackWorkout", 'HistoryScreen', 'BMIScreen' ]
+        screens = [0, 'loginUI', 'createAccount', 'HomeScreen',"TrackWorkout", 'HistoryScreen', 'BMIScreen' ]
         specification=''
         if func.__name__ == "setup":
             specification= screens[vars.current_screen]
@@ -84,18 +84,18 @@ def addWorkout(root, tk,workout : list):
 def getRecentWeight() -> str:
     from my_package.vars import email
    
-    today = datetime.datetime.date(datetime.datetime.now())
+    # today = datetime.datetime.date(datetime.datetime.now())
     
-    lastWeek = today - datetime.timedelta(days=7)
+    # lastWeek = today - datetime.timedelta(days=7)
     totalWeight=0
     
-    workouts=vars.session_temp['workoutData'][email]
+    # workouts=vars.session_temp['workoutData'][email]
         
-    for workout in workouts:
-        date = workout[-1]
-        if lastWeek < date:
-            weight = int(workout[2]) * int(workout[3]) * int(workout[4])
-            totalWeight+=weight
+    # for workout in workouts:
+    #     date = workout[-1]
+    #     if lastWeek < date:
+    #         weight = int(workout[2]) * int(workout[3]) * int(workout[4])
+    #         totalWeight+=weight
     if totalWeight ==0:
         return f"You gotta move some weight  you're at 0 kgs in the past 7 days  (or write down the weight youre already moving)"
     return f"You managed to move {totalWeight} kgs  in the past 7 days! You're a beast!"
