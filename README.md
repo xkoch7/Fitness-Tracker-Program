@@ -101,3 +101,6 @@ After reviewing our biggest bottleneck / slowest function we came up with a plan
 
 ## New Benchmark
 After appyling this new optimization out benchmark signifgantly decreased our average start up time from a average of 0.5 seconds to an average of 0.2 seconds a run.
+
+# Refelction
+During this project we learned multiple different techniques and programs used to make a program. For example Docker, Tkinter, Py testing and continuous integration. We had our struggles with each of these programs however getting past those helped us learn even more. In the future we can add demo's for the exercises to make our UX design look better and use databases instead of JSON files.
