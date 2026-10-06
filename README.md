@@ -24,27 +24,33 @@ In order to run pytest:
 Fitness-Tracker-Program/
 ├──src/
 │    └──my_package/
-│        ├── main.py                # Entry point
-│        ├── vars.py                # global varibles 
+│        ├── main.py                # Entry point (screen switching)
+│        ├── vars.py                # global variables + session data
 │        ├── Backend/
-│        │      ├── UserInfo.json      # Json file for user data
-│        │      └── getInfo.py         # Login Logic
-│         └── frontend/
-│                ├── Images/
-│                └── ...
-│                ├── login_UI.py        # UI Frame 1
-│                └── HomeScreen.py      # UI Frame 2
+│        │      ├── UserInfo.json   # Json file for user data
+│        │      └── Utils.py        # Login, workout, stats and timing logic
+│        └── Frontend/
+│               ├── Images/
+│               ├── theme.py        # Red & black theme + shared widgets
+│               ├── LoginUI.py      # Screen 1
+│               ├── createAccount.py# Screen 2
+│               ├── HomeScreen.py   # Screen 3
+│               ├── TrackWorkout.py # Screen 4 (with threaded rest timer)
+│               ├── History.py      # Screen 5
+│               ├── BMICalculator.py# Screen 6
+│               └── Settings.py     # Screen 7
 ```
 
 **Design:**
 
 Exectuing main will start the user from the login screen and from there the entire app is availible. For testing or indiviual viewing each file can be run independently of each other. Global variables are kept in a seperate vars file so that each screen and the main file can access them and can edit them during runtime.
 
+Every screen is built from the shared `theme.py` (red & black palette, buttons, inputs, cards). Layouts stretch with the window, stay centred on wide windows and scroll when the window is too short. The rest timer counts down on a background thread and passes each second back to tkinter through a queue, since tkinter widgets can only be changed from the main thread.
+
 # Current Limitaitons
 
-- Settings, Track Workout and View History are under development
-
-- Login and Signup are not fully fleshed out and are only functional for testing
+- Passwords are stored as plain text in `UserInfo.json`
+- Data is saved on Exit, Log Out or closing the window - if the program crashes the current session is lost
 
 # Git to Run
 In bash run:
@@ -60,7 +66,7 @@ Then in terminal run:
     
 Finally run:
 
-    python -m main
+    python src/my_package/main.py
 
 # Zip to Run
 

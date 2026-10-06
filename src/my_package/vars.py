@@ -1,31 +1,45 @@
 import os
 import tkinter as tk
 from pathlib import Path
+from unittest.mock import MagicMock
 import json
-import sys
-# Only create root if we aren't in a headless environment
-if "DISPLAY" in os.environ or os.name == 'nt':
+# Only create a real window when a display is available (CI / docker can be headless)
+try:
     root = tk.Tk()
-else:
+except tk.TclError:
     root = MagicMock()
 root.title("T&X Fitness")
-# Set the window size to 500 pixels wide by 850 high
-root.geometry("500x850")
-widgets=[]
-email="a"
-index=0
-screen=1
-current_screen=1
+# Start at 520 x 860 but let the window be resized - every screen flexes to fit
+root.geometry("520x860")
+root.minsize(440, 760)
+widgets = []
+email = ""
+index = 0
+screen = 1
+current_screen = 1
 base_path = Path(__file__).parent
 file_path = base_path / "Backend" / "UserInfo.json"
-session_temp:dict
+# Everything is read into this dictionary once at start up and only written back
+# to the json file when needed (exit / log out) to keep file access to a minimum
+session_temp: dict
 with open(file_path, 'r') as f:
     session_temp = json.load(f)
-def storeInfo():
-    print(session_temp)
-    with open(file_path, 'w') as f:
-        json.dump(session_temp,f, indent=2)
-    sys.exit(0)
+session_temp.setdefault('emails', {})
+session_temp.setdefault('workoutData', {})
+
+
+def saveInfo() -> None:
+    # write to a temp file first so a crash mid-write can't corrupt the user data
+    temp_path = file_path.with_suffix(".tmp")
+    with open(temp_path, 'w') as f:
+        json.dump(session_temp, f, indent=2)
+    os.replace(temp_path, file_path)
+
+
+def storeInfo() -> None:
+    saveInfo()
+    root.destroy()
+
 
 def changeScreen(newScreen: int) -> None:
     global screen

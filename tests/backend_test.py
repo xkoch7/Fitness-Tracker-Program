@@ -1,72 +1,98 @@
 from my_package.Backend import Utils  # type: ignore
-import json, my_package.vars as vars # type: ignore
-from unittest.mock import MagicMock
-from pathlib import Path
-base_path = Path(__file__).parent.parent
-path = base_path / "src" / "my_package" / "Backend" / "UserInfo.json"
+import my_package.vars as vars  # type: ignore
+
+# data lives in vars.session_temp during a session and is only written to the json
+# file on exit, so the tests check the session dictionary (and never touch the file)
+TEST_EMAIL = "pytest_user"
+
+
+def cleanup():
+    vars.session_temp['emails'].pop(TEST_EMAIL, None)
+    vars.session_temp['workoutData'].pop(TEST_EMAIL, None)
+
+
 @Utils.time_func
 def test_login():
-    import tkinter as tk
+    cleanup()
+    try:
+        # Test creating an account (Pass)
+        assert Utils.createAcc(TEST_EMAIL, "test2")
+        assert vars.session_temp['emails'][TEST_EMAIL] == "test2"
+        assert vars.session_temp['workoutData'][TEST_EMAIL] == []
 
-    # Test creating an account (Pass)
-    em=tk.StringVar(value="test1")
-    pw=tk.StringVar(value="test2")
-    Utils.createAcc(em.get(), pw.get())
-    with open(path, 'r') as f:
-        data = json.load(f)
-        assert em.get() in data['emails']
-        assert data['emails'][em.get()] == pw.get()
-       
-    pw=tk.StringVar(value="")
-    # Test creating an account with empty password (Fail)
-    assert not Utils.createAcc(em.get(), pw.get())
-    
-    # Test creating an account with empty email (Fail)
-    em=tk.StringVar(value="")
-    pw=tk.StringVar(value="test2")
-    assert not Utils.createAcc(em.get(), pw.get())
-    
-    # Test email not found (Fail)
-    em=tk.StringVar(value="nonexistent")
-    pw=tk.StringVar(value="test2")
-    assert not Utils.getInfo(em.get(), pw.get())
-    
-    # Test wrong password (Fail)
-    em=tk.StringVar(value="test1")
-    pw=tk.StringVar(value="wrongpassword")
-    assert not Utils.getInfo(em.get(), pw.get())
-    # Test correct login (Pass)
-    em=tk.StringVar(value="test1")
-    pw=tk.StringVar(value="test2")
-    assert Utils.getInfo(em.get(), pw.get())
-    
-@Utils.time_func    
+        # Test creating the same account again (Fail - would wipe their workouts)
+        assert not Utils.createAcc(TEST_EMAIL, "other")
+        assert vars.session_temp['emails'][TEST_EMAIL] == "test2"
+
+        # Test creating an account with empty password (Fail)
+        assert not Utils.createAcc("someone_new", "")
+
+        # Test creating an account with empty email (Fail)
+        assert not Utils.createAcc("", "test2")
+
+        # Test email not found (Fail)
+        assert not Utils.getInfo("nonexistent", "test2")
+
+        # Test wrong password (Fail)
+        assert not Utils.getInfo(TEST_EMAIL, "wrongpassword")
+
+        # Test correct login (Pass)
+        assert Utils.getInfo(TEST_EMAIL, "test2")
+    finally:
+        cleanup()
+
+
+@Utils.time_func
 def test_workout_tracking():
-    import tkinter as tk
+    cleanup()
+    Utils.createAcc(TEST_EMAIL, "test2")
+    vars.email = TEST_EMAIL
+    try:
+        # Test adding a workout (Pass)
+        workout = ["Chest", "Bench Press", 10, 3, 100]
+        assert Utils.addWorkout(workout)
+        assert workout in vars.session_temp['workoutData'][TEST_EMAIL]
 
-    # Test adding a workout (Pass)
-    vars.email = "test1"
-    workout = ["Chest", "Bench Press", 10, 3, 100]
-    Utils.addWorkout(MagicMock(), tk, workout)
-    with open(path, 'r') as f:
-        data = json.load(f)
-        assert workout in data['workoutData'][vars.email]
-        
-    # Test adding an invalid workout (Fail)
-    workout = ["Chest", "Select Workout", 0, 0, 0]
-    assert not Utils.addWorkout(tk.Tk(),tk,workout)
-    
-    # Test adding two workouts and testing size  (Pass)
-    workout = ["Arms", "Bicep Curls", 30, 4, 50]
-    Utils.addWorkout(tk.Tk(), tk, workout)
-    workout = ["Legs", "Squats", 20, 5, 150]
-    Utils.addWorkout(tk.Tk(), tk, workout)
-    
-    with open(path, 'r') as f:
-        data = json.load(f)
-        assert len(data['workoutData'][vars.email]) == 3
-        del data['workoutData'][vars.email]
-        del data['emails'][vars.email]
-    with open(path, 'w') as f:
-        json.dump(data, f, indent=4)
-        
+        # Test adding an invalid workout (Fail)
+        assert not Utils.addWorkout(["Chest", "Select Workout", 0, 0, 0])
+        assert not Utils.addWorkout(["Chest", "Bench Press", 10, 0, 100])
+        assert not Utils.addWorkout(["Chest", "Bench Press", "ten", 3, 100])
+
+        # Test adding two workouts and testing size (Pass)
+        assert Utils.addWorkout(["Arms", "Bicep Curls", 30, 4, 50])
+        assert Utils.addWorkout(["Legs", "Squats", 20, 5, 150])
+        assert len(Utils.getWorkouts()) == 3
+
+        # Test weekly total: 10*3*100 + 30*4*50 + 20*5*150
+        assert Utils.getWeeklyStats() == (24000, 3)
+        assert "24,000" in Utils.getRecentWeight()
+
+        # Test deleting a workout
+        assert Utils.deleteWorkout(0)
+        assert len(Utils.getWorkouts()) == 2
+        assert not Utils.deleteWorkout(10)
+
+        # Test clearing history
+        Utils.clearHistory()
+        assert Utils.getWorkouts() == []
+    finally:
+        cleanup()
+        vars.email = ""
+
+
+@Utils.time_func
+def test_account_settings():
+    cleanup()
+    Utils.createAcc(TEST_EMAIL, "old")
+    vars.email = TEST_EMAIL
+    try:
+        assert not Utils.changePassword("wrong", "new")
+        assert not Utils.changePassword("old", "")
+        assert Utils.changePassword("old", "new")
+        assert Utils.getInfo(TEST_EMAIL, "new")
+
+        Utils.deleteAccount()
+        assert not Utils.accountExists(TEST_EMAIL)
+    finally:
+        cleanup()
+        vars.email = ""
